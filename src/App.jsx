@@ -43,6 +43,10 @@ function checkIsAdminRoute() {
 export default function App() {
   const { config: siteConfig, refresh: refreshActiveSite } = useActiveSiteConfig();
   const [isAdminMode, setIsAdminMode] = useState(checkIsAdminRoute);
+  const activeLogo =
+    siteConfig.logo && !String(siteConfig.logo).startsWith('/src/')
+      ? siteConfig.logo
+      : logoImg;
 
   const [activeTab, setActiveTab] = useState('home');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -128,8 +132,8 @@ export default function App() {
       document.title = siteConfig.companyName + (siteConfig.tagline ? ' | ' + siteConfig.tagline : '');
     }
     const faviconLink = document.querySelector("link[rel*='icon']");
-    if (faviconLink && siteConfig.logo) {
-      faviconLink.href = siteConfig.logo;
+    if (faviconLink) {
+      faviconLink.href = activeLogo;
     }
   }, [siteConfig, isAdminMode]);
 
@@ -286,7 +290,7 @@ export default function App() {
         {/* UPPER TIER: MAIN NAVIGATION */}
         <div className="main-nav">
           <div className="nav-brand" onClick={() => navigateTo('home')} style={{ cursor: 'pointer' }}>
-            <img src={siteConfig.logo || logoImg} alt={`${siteConfig.companyName} Logo`} className="brand-logo-img" />
+            <img src={activeLogo} alt={`${siteConfig.companyName} Logo`} className="brand-logo-img" />
             <div>
               <div className="brand-title">{siteConfig.companyName}</div>
               <div className="brand-subtitle">{siteConfig.tagline}</div>
@@ -449,7 +453,7 @@ export default function App() {
           <div className="mobile-nav-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-drawer-header">
               <div className="mobile-drawer-brand">
-                <img src={siteConfig.logo || logoImg} alt="Logo" className="mobile-drawer-logo" />
+                <img src={activeLogo} alt="Logo" className="mobile-drawer-logo" />
                 <div>
                   <div className="mobile-drawer-title">{siteConfig.companyName}</div>
                   <div className="mobile-drawer-subtitle">{siteConfig.tagline}</div>
@@ -2005,7 +2009,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-container">
           <div className="footer-brand">
-            <img src={siteConfig.logo || logoImg} alt={`${siteConfig.companyName} Logo`} className="footer-logo-img" />
+            <img src={activeLogo} alt={`${siteConfig.companyName} Logo`} className="footer-logo-img" />
             <h3>{siteConfig.companyName}</h3>
             <p>
               {siteConfig.footer?.description}

@@ -207,11 +207,13 @@ async function normalizeAuthHash(email, plainText) {
 export function mergeWithDefaultConfig(partialConfig = {}) {
   const base = cloneDeep(baseSiteConfig);
   const incoming = partialConfig || {};
+  const rawLogo = incoming.logo || base.logo || '';
+  const cleanLogo = String(rawLogo).startsWith('/src/') ? '' : rawLogo;
 
   return {
     ...base,
     ...incoming,
-    logo: incoming.logo || base.logo,
+    logo: cleanLogo,
     address: {
       ...base.address,
       ...(incoming.address || {}),
