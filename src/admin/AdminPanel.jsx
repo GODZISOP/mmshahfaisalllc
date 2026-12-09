@@ -1242,6 +1242,69 @@ export default function AdminPanel({ onExitAdmin }) {
                     onChange={(e) => updateConfigField('contact.formSuccess', e.target.value)}
                   />
                 </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.12 Section Eyebrow Badge (&quot;GET IN TOUCH&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.sectionTag || ''}
+                    onChange={(e) => updateConfigField('contact.sectionTag', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.13 Coordinate Label 1 (&quot;Management&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.labels?.management || ''}
+                    onChange={(e) => updateConfigField('contact.labels.management', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.14 Coordinate Label 2 (&quot;Phone Number&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.labels?.phone || ''}
+                    onChange={(e) => updateConfigField('contact.labels.phone', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.15 Coordinate Label 3 (&quot;WhatsApp Chat&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.labels?.whatsapp || ''}
+                    onChange={(e) => updateConfigField('contact.labels.whatsapp', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.16 Coordinate Label 4 (&quot;Email&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.labels?.email || ''}
+                    onChange={(e) => updateConfigField('contact.labels.email', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.17 Coordinate Label 5 (&quot;Operating Trade Hub&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.labels?.hub || ''}
+                    onChange={(e) => updateConfigField('contact.labels.hub', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label">4.18 Left Card Bottom Note (&quot;Managed by ... • Global Logistics &amp; Distribution Hub&quot;)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.footer?.managedByLabel || ''}
+                    onChange={(e) => updateConfigField('footer.managedByLabel', e.target.value)}
+                  />
+                </div>
               </div>
             </form>
           )}
@@ -1388,6 +1451,16 @@ export default function AdminPanel({ onExitAdmin }) {
                     onChange={(e) => updateConfigField('footer.operationsLabel', e.target.value)}
                   />
                   <span className="adm-help">Website: Text next to &quot;Operations:&quot; in Footer left column</span>
+                </div>
+
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label">5.9b &quot;Managed by ...&quot; Hub Label (Footer Bottom &amp; Contact Card)</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.footer?.managedByLabel || ''}
+                    onChange={(e) => updateConfigField('footer.managedByLabel', e.target.value)}
+                  />
+                  <span className="adm-help">Website: Shown next to &quot;Managed by {draftConfig.companyName || ''}&quot; in Footer &amp; Contact Card</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
