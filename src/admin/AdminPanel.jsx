@@ -800,18 +800,20 @@ export default function AdminPanel({ onExitAdmin }) {
                   <span className="adm-help">Website: Directly below Company Name in Top Header</span>
                 </div>
 
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.2b Contact Person / Owner Full Name</label>
-                  <input
-                    className="adm-input"
-                    placeholder="e.g. Maaz Khan"
-                    value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
-                    onChange={(e) => handleOwnerNameChange(e.target.value)}
-                  />
-                  <span className="adm-help">
-                    Website: Shown under Contact Us (&quot;Management: {draftConfig.ownerFullName || draftConfig.ownerName || 'Owner Name'}&quot;) &amp; Footer (&quot;Contact Person&quot;)
-                  </span>
-                </div>
+                {isSuperAdmin && selectedSlug === 'khansherllc' && (
+                  <div className="adm-field adm-field-full">
+                    <label className="adm-label">1.2b Contact Person / Owner Full Name</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. Maaz Khan"
+                      value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
+                      onChange={(e) => handleOwnerNameChange(e.target.value)}
+                    />
+                    <span className="adm-help">
+                      Website: Shown under Contact Us (&quot;Management: {draftConfig.ownerFullName || draftConfig.ownerName || 'Owner Name'}&quot;) &amp; Footer (&quot;Contact Person&quot;)
+                    </span>
+                  </div>
+                )}
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label">1.3 Top Blue Bar Phone Number</label>
@@ -1107,7 +1109,7 @@ export default function AdminPanel({ onExitAdmin }) {
               </div>
 
               <div className="adm-form-grid">
-                <div className="adm-field">
+                <div className={`adm-field ${isSuperAdmin && selectedSlug === 'khansherllc' ? '' : 'adm-field-full'}`}>
                   <label className="adm-label">
                     4.1 Website / Company Name (&quot;Contact {draftConfig.companyName || 'Company'}&quot; &amp; &quot;Management&quot;)
                   </label>
@@ -1119,16 +1121,18 @@ export default function AdminPanel({ onExitAdmin }) {
                   <span className="adm-help">Website: First item inside Contact Us &quot;Direct Coordinates&quot; &amp; section heading</span>
                 </div>
 
-                <div className="adm-field">
-                  <label className="adm-label">4.1b Contact Person / Owner Full Name (&quot;Management: ...&quot;)</label>
-                  <input
-                    className="adm-input"
-                    placeholder="e.g. Maaz Khan"
-                    value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
-                    onChange={(e) => handleOwnerNameChange(e.target.value)}
-                  />
-                  <span className="adm-help">Website: Shown directly below Company Name in Contact Us</span>
-                </div>
+                {isSuperAdmin && selectedSlug === 'khansherllc' && (
+                  <div className="adm-field">
+                    <label className="adm-label">4.1b Contact Person / Owner Full Name (&quot;Management: ...&quot;)</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. Maaz Khan"
+                      value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
+                      onChange={(e) => handleOwnerNameChange(e.target.value)}
+                    />
+                    <span className="adm-help">Website: Shown directly below Company Name in Contact Us</span>
+                  </div>
+                )}
 
                 <div className="adm-field">
                   <label className="adm-label">4.2 Phone Number (&quot;Direct: ...&quot;)</label>
@@ -1152,7 +1156,7 @@ export default function AdminPanel({ onExitAdmin }) {
                   <span className="adm-help">Auto WhatsApp link: wa.me/{draftConfig.whatsappNumber || ''}</span>
                 </div>
 
-                <div className="adm-field">
+                <div className={`adm-field ${isSuperAdmin && selectedSlug === 'khansherllc' ? '' : 'adm-field-full'}`}>
                   <label className="adm-label">4.4 Email Address</label>
                   <input
                     className="adm-input"
@@ -1161,15 +1165,17 @@ export default function AdminPanel({ onExitAdmin }) {
                   />
                 </div>
 
-                <div className="adm-field">
-                  <label className="adm-label">4.4b Secondary Email Address (Optional)</label>
-                  <input
-                    className="adm-input"
-                    placeholder="e.g. khansherllc@gmail.com"
-                    value={draftConfig.emailSecondary || ''}
-                    onChange={(e) => updateConfigField('emailSecondary', e.target.value)}
-                  />
-                </div>
+                {isSuperAdmin && selectedSlug === 'khansherllc' && (
+                  <div className="adm-field">
+                    <label className="adm-label">4.4b Secondary Email Address (Optional)</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. khansherllc@gmail.com"
+                      value={draftConfig.emailSecondary || ''}
+                      onChange={(e) => updateConfigField('emailSecondary', e.target.value)}
+                    />
+                  </div>
+                )}
 
                 <div className="adm-field">
                   <label className="adm-label">4.5 Operating Trade Hub — Address Line 1</label>
@@ -1253,7 +1259,7 @@ export default function AdminPanel({ onExitAdmin }) {
               </div>
 
               <div className="adm-form-grid">
-                <div className="adm-field">
+                <div className={`adm-field ${isSuperAdmin && selectedSlug === 'khansherllc' ? '' : 'adm-field-full'}`}>
                   <label className="adm-label">5.1 Website / Company Name (Footer Heading, &quot;Management:&quot; &amp; &quot;Contacts&quot;)</label>
                   <input
                     className="adm-input"
@@ -1265,18 +1271,20 @@ export default function AdminPanel({ onExitAdmin }) {
                   </span>
                 </div>
 
-                <div className="adm-field">
-                  <label className="adm-label">5.1b Contact Person / Owner Full Name (&quot;Contact Person:&quot;)</label>
-                  <input
-                    className="adm-input"
-                    placeholder="e.g. Maaz Khan"
-                    value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
-                    onChange={(e) => handleOwnerNameChange(e.target.value)}
-                  />
-                  <span className="adm-help">
-                    Website: Shown in Footer Brand section (&quot;Contact Person: {draftConfig.ownerFullName || draftConfig.ownerName || ''}&quot;)
-                  </span>
-                </div>
+                {isSuperAdmin && selectedSlug === 'khansherllc' && (
+                  <div className="adm-field">
+                    <label className="adm-label">5.1b Contact Person / Owner Full Name (&quot;Contact Person:&quot;)</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. Maaz Khan"
+                      value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
+                      onChange={(e) => handleOwnerNameChange(e.target.value)}
+                    />
+                    <span className="adm-help">
+                      Website: Shown in Footer Brand section (&quot;Contact Person: {draftConfig.ownerFullName || draftConfig.ownerName || ''}&quot;)
+                    </span>
+                  </div>
+                )}
 
                 <div className="adm-field">
                   <label className="adm-label">5.2 Footer Phone Number (&quot;Trade Desk Hotline&quot; &amp; &quot;Contacts&quot;)</label>
@@ -1304,7 +1312,7 @@ export default function AdminPanel({ onExitAdmin }) {
                   </span>
                 </div>
 
-                <div className="adm-field">
+                <div className={`adm-field ${isSuperAdmin && selectedSlug === 'khansherllc' ? '' : 'adm-field-full'}`}>
                   <label className="adm-label">5.4 Footer Email Address (&quot;Trade Desk Hotline&quot; &amp; &quot;Contacts&quot;)</label>
                   <input
                     className="adm-input"
@@ -1316,16 +1324,18 @@ export default function AdminPanel({ onExitAdmin }) {
                   </span>
                 </div>
 
-                <div className="adm-field">
-                  <label className="adm-label">5.4b Footer Secondary Email (Optional)</label>
-                  <input
-                    className="adm-input"
-                    placeholder="e.g. khansherllc@gmail.com"
-                    value={draftConfig.emailSecondary || ''}
-                    onChange={(e) => updateConfigField('emailSecondary', e.target.value)}
-                  />
-                  <span className="adm-help">Website: Secondary email shown under Footer &quot;Contacts&quot;</span>
-                </div>
+                {isSuperAdmin && selectedSlug === 'khansherllc' && (
+                  <div className="adm-field">
+                    <label className="adm-label">5.4b Footer Secondary Email (Optional)</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. khansherllc@gmail.com"
+                      value={draftConfig.emailSecondary || ''}
+                      onChange={(e) => updateConfigField('emailSecondary', e.target.value)}
+                    />
+                    <span className="adm-help">Website: Secondary email shown under Footer &quot;Contacts&quot;</span>
+                  </div>
+                )}
 
                 <div className="adm-field">
                   <label className="adm-label">5.5 Footer Address Line 1 (&quot;Contacts&quot;)</label>
